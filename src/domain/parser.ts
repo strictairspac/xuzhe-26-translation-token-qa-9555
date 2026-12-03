@@ -1,6 +1,6 @@
 type Kind = 'plural' | 'selectordinal' | 'select'
 type Format = 'plain' | 'number' | 'date' | 'time' | 'string' | 'int' | 'float' | 'pound' | Kind
-type Argument = { name: string; kind: Format; choices?: Map<string, Argument[]>; offset?: number }
+export type Argument = { name: string; kind: Format; choices?: Map<string, Argument[]>; offset?: number }
 type Parsed = { args: Argument[]; error?: string }
 
 class MessageReader {

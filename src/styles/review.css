@@ -1,0 +1,75 @@
+/* 词槽复核 / 豁免 / 裁定 / 凭证 */
+.review-panel { margin-top: 0; }
+.review-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+.review-head h2 { margin-bottom: 6px; }
+.review-head p { margin-bottom: 0; max-width: 78ch; font-size: 13.5px; }
+.review-summary { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.review-summary .pill { font-size: 12.5px; padding: 5px 10px; }
+
+.conflict-banner { border: 1px solid color-mix(in oklch, var(--warn) 55%, var(--line)); background: color-mix(in oklch, var(--warn) 12%, var(--panel)); color: var(--warn); padding: 11px 14px; font-size: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.conflict-banner .app-link { color: var(--warn); }
+
+.review-item-section { border-top: 1px solid var(--line); padding: 14px 0 4px; }
+.review-item-section:first-child { border-top: 0; padding-top: 0; }
+.review-item-heading { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 15px; margin-bottom: 10px; }
+.review-item-heading small { font-family: var(--code); font-size: 11.5px; color: var(--muted); font-weight: 400; }
+.review-card-list, .review-card-list-inner { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.review-card { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .9fr); gap: 18px; border: 1px solid var(--line); background: var(--bg); padding: 14px 16px; border-left: 4px solid var(--line); align-items: start; }
+.review-card[data-state=active] { border-left-color: var(--good); }
+.review-card[data-state=unreviewed] { border-left-color: var(--line); }
+.review-card[data-state=conflict] { border-left-color: var(--warn); background: color-mix(in oklch, var(--warn) 7%, var(--bg)); }
+.review-card[data-state=invalid-ambiguous], .review-card[data-state=invalid-changed] { border-left-color: var(--warn); }
+.review-card[data-state=gone], .review-card[data-state=fix], .review-card[data-state=verdict-fix] { border-left-color: var(--muted); }
+.review-card[data-state=verdict-exempt-active] { border-left-color: var(--good); }
+.review-card-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.review-diff-message { font-size: 14.5px; line-height: 1.5; margin-bottom: 5px; overflow-wrap: anywhere; }
+.review-anchor { font-family: var(--code); font-size: 11.5px; color: var(--muted); margin-bottom: 8px; overflow-wrap: anywhere; }
+.review-reason { font-size: 12.5px; margin: 0 0 8px; padding: 7px 10px; border: 1px dashed var(--line); background: var(--panel); }
+.review-reason.reason-ambiguous, .review-reason.reason-changed { color: var(--warn); border-color: color-mix(in oklch, var(--warn) 45%, var(--line)); }
+.review-reason.reason-gone { color: var(--muted); }
+.review-empty-note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+
+.opinion-log { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.opinion-entry { border: 1px solid var(--line); background: var(--panel); padding: 7px 10px; font-size: 12.5px; }
+.opinion-entry.decision-exempt { border-inline-start: 3px solid var(--good); }
+.opinion-entry.decision-fix { border-inline-start: 3px solid var(--warn); }
+.opinion-entry.verdict { border-inline-start: 3px solid var(--accent); background: var(--panel-strong); }
+.opinion-meta { color: var(--muted); font-size: 12px; }
+.opinion-meta strong { color: var(--fg); }
+.opinion-note { margin: 3px 0 0; font-size: 13px; color: var(--fg); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.review-card-actions { display: grid; gap: 10px; align-content: start; }
+.review-note-field { gap: 4px; font-size: 12.5px; }
+.review-note-field > span { font-size: 12.5px; }
+.review-note-field input { min-height: 36px; font-size: 13px; }
+.review-button-row { margin-top: 0; gap: 8px; }
+.review-button-row .app-button { min-height: 36px; padding-inline: 12px !important; font-size: 13px; }
+.review-locked { font-size: 12.5px; color: var(--muted); margin: 0; }
+.adjudicate-box { border: 1px solid color-mix(in oklch, var(--warn) 50%, var(--line)); background: color-mix(in oklch, var(--warn) 9%, var(--panel)); padding: 10px 12px; display: grid; gap: 8px; }
+.adjudicate-title { margin: 0; font-size: 13px; font-weight: 600; color: var(--warn); }
+.adjudicate-box .action-row { margin-top: 0; gap: 8px; }
+.adjudicate-box .app-button { min-height: 36px; padding-inline: 12px !important; font-size: 13px; }
+.review-card-actions .feedback { margin: 0; font-size: 12.5px; }
+.review-orphans { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.review-orphans h3 { font-size: 16px; margin-bottom: 10px; }
+
+/* 交接页核对与凭证 */
+.review-gate-panel h2 { margin-bottom: 10px; }
+.gate-conflicts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gate-conflicts li { border: 1px solid color-mix(in oklch, var(--warn) 45%, var(--line)); background: color-mix(in oklch, var(--warn) 8%, var(--panel)); padding: 11px 13px; }
+.gate-conflicts p { margin: 4px 0 0; font-size: 13px; }
+.voucher-preview-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.voucher-preview-list li { display: flex; gap: 11px; align-items: flex-start; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; }
+.voucher-preview-list p { margin: 2px 0; font-size: 13px; color: var(--fg); overflow-wrap: anywhere; }
+.voucher-preview-list small { font-family: var(--code); font-size: 11px; }
+.voucher-exemptions { margin: 14px 0 4px; border-top: 1px solid var(--line); padding-top: 12px; }
+.voucher-exemptions h3 { font-size: 15px; margin-bottom: 9px; }
+.voucher-exemption-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.voucher-exemption-list li { border: 1px solid var(--line); background: var(--panel-strong); padding: 9px 12px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.voucher-exemption-list small { width: 100%; font-family: var(--code); font-size: 11px; color: var(--muted); }
+.voucher-freeze-hint { font-size: 12px; margin: 9px 0 0; }
+
+@media (max-width: 980px) {
+  .review-card { grid-template-columns: minmax(0, 1fr); }
+  .review-head { flex-direction: column; }
+}

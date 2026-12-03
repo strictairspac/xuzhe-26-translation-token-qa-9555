@@ -6,6 +6,7 @@ import { useWorkspace, workspace } from '../store'
 import { Button } from '../library'
 import FieldInput from '../components/FieldInput'
 import ResultPanel from '../components/ResultPanel'
+import ReviewPanel from '../components/ReviewPanel'
 import ScenarioPicker from '../components/ScenarioPicker'
 import SectionHead from '../components/SectionHead'
 
@@ -44,7 +45,10 @@ export default function Workbench() {
         </div>
         {error && <p className="feedback" role="alert">{error}</p>}
       </form>
-      {run ? <ResultPanel result={run.result} /> : <section className="panel"><h2>等待演算</h2><p>{meta.method}</p></section>}
+      {run ? <div className="result-stack">
+        <ResultPanel result={run.result} />
+        <ReviewPanel run={run} />
+      </div> : <section className="panel"><h2>等待演算</h2><p>{meta.method}</p></section>}
     </div>
   </main>
 }
