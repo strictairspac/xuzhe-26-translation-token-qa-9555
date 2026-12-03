@@ -1,0 +1,55 @@
+{
+  "brand": "词槽编辑室",
+  "scenario": "词槽编辑室的五名译校为独立游戏《云帆仓信》审查任务日志、界面和对白的中文包。审校员从字符串表抽出源译对照，定位占位符缺失、类型变动和复数分支收缩。复核员把待更正的词条编号和分支交给游戏文本导入人。",
+  "intro": "逐条核对源文与译文中的占位符，查清哪一个参数在翻译时走丢了。",
+  "method": "按条目声明的语法解析源文和译文。支持 ICU 基础参数、number/date/time、select、plural 与 selectordinal 的嵌套分支，以及 printf 的 %s、%d、%i、%f 和数字位置。将同名同类型参数归入当前分支签名并核对出现次数。中文可合并常见复数字类到 other，精确值分支与 select 选项保留。直接对应的分支也检查 # 计数替换，ICU 单引号与 printf 双百分号可保护字面内容。",
+  "modules": [
+    "校对桌面",
+    "源译对照表",
+    "词槽复核",
+    "文本批次交接"
+  ],
+  "entities": [
+    "源译词条",
+    "参数签名",
+    "分支修订项"
+  ],
+  "playbook": [
+    "14:00 打开《云帆仓信》的 E-14 补丁源译对照。",
+    "确认任务收件通知、回合通告和资料按钮的语法标记。",
+    "用简中候选档扫描，核对任务日志中丢失的接收人变量。",
+    "改用源分支逐项对照档，检查被省略的 one 类。",
+    "修复一条格式错误，再运行语法和词槽扫描。",
+    "把待修编号写入文本批次交接，供导入前复验。"
+  ],
+  "palette": {
+    "hue": 335,
+    "surface": 0.956,
+    "ink": 0.245,
+    "chroma": 0.14
+  },
+  "layout": "wide",
+  "unit": "词条",
+  "action": "扫描源译词槽",
+  "handoff": "签发文本修订单",
+  "trialIndex": 1,
+  "trialNeedle": "5 条译文待修",
+  "number": "26",
+  "slug": "xuzhe-26-translation-token-qa",
+  "direction": "游戏本地化校对",
+  "title": "词槽编辑室·译文占位符复核",
+  "algorithm": "占位符嵌套解析与源译签名差异",
+  "port": 18825,
+  "stack": "antd",
+  "tech": [
+    "React 18",
+    "TypeScript",
+    "Ant Design",
+    "Zustand",
+    "React Router",
+    "Vite",
+    "Web Storage",
+    "NGINX",
+    "Docker Compose"
+  ]
+}
